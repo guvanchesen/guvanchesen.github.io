@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guvanch — Software Developer</title>
+
+<!-- Shown in Google results and when you paste the link somewhere -->
+<meta name="description" content="Software developer in Warsaw. C#, .NET, Oracle PL/SQL, Python and Arduino. Looking for a junior developer role or internship.">
+
+<!-- Link preview (LinkedIn, WhatsApp, Slack) -->
+<meta property="og:title" content="Guvanch — Software Developer">
+<meta property="og:description" content="Software developer in Warsaw. C#, .NET, Oracle PL/SQL, Python and Arduino.">
+<meta property="og:url" content="https://guvanch.dev">
+<meta property="og:type" content="website">
+
+<!-- Fonts loaded from Google. Delete these 3 lines if you want offline-only fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   1. COLORS AND FONTS
+   Change any value here and it updates everywhere on the page.
+   ============================================================ */
+:root {
+  --ink:     #0E1621;   /* page background          */
+  --panel:   #16222F;   /* cards / boxes            */
+  --line:    #24384B;   /* borders and hairlines    */
+  --paper:   #E8EDF2;   /* main text                */
+  --muted:   #7D93A8;   /* secondary text           */
+  --copper:  #C9922E;   /* accent (links, markers)  */
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+/* ============================================================
+   2. BASE STYLES
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--copper); }
+
+/* The whole page is one grid: sidebar on the left, content on the right */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 64px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 72px 40px 120px;
+}
+
+/* ============================================================
+   3. SIDEBAR (name, navigation, contact)
+   ============================================================ */
+.sidebar {
+  position: sticky;      /* stays visible while you scroll */
+  top: 72px;
+  align-self: start;
+}
+
+.name {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.role {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--copper);
+  margin-top: 10px;
+}
+
+.location {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.nav {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+
+.nav a:hover,
+.nav a:focus-visible { color: var(--paper); }
+
+.sidebar-contact {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sidebar-contact a { display: block; margin-bottom: 6px; text-decoration: none; }
+.sidebar-contact a:hover { text-decoration: underline; }
+
+/* ============================================================
+   4. CONTENT SECTIONS
+   The thin vertical "trace" line with a square node is the
+   signature detail — it mimics a track on a circuit board.
+   ============================================================ */
+section { margin-bottom: 88px; }
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-left: 22px;
+  position: relative;
+  margin-bottom: 28px;
+}
+
+/* the small copper square at the start of each section title */
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  background: var(--copper);
+}
+
+/* the horizontal hairline continuing after the title text */
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 12px;
+  height: 1px;
+  background: var(--line);
+}
+
+.intro {
+  font-size: 27px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+  font-weight: 500;
+}
+
+.intro strong { color: var(--copper); font-weight: 500; }
+
+.prose { color: var(--muted); max-width: 62ch; }
+.prose + .prose { margin-top: 16px; }
+
+/* ---------- Projects ---------- */
+.project {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 32px;
+  transition: border-color 0.2s;
+}
+
+.project:hover { border-color: var(--copper); }
+
+.project h3 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.project p {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 60ch;
+}
+
+.stack {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--copper);
+  white-space: nowrap;
+  padding-top: 4px;
+}
+
+/* ---------- Skills ---------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--line);   /* the gap between cells shows as hairlines */
+  border: 1px solid var(--line);
+}
+
+.skill {
+  background: var(--panel);
+  padding: 18px 20px;
+}
+
+.skill h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.skill p { font-size: 15px; }
+
+/* ---------- Contact ---------- */
+.contact-line {
+  font-size: 24px;
+  font-weight: 500;
+  max-width: 30ch;
+  line-height: 1.4;
+}
+
+.contact-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--paper);
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.button:hover { border-color: var(--copper); color: var(--copper); }
+
+/* ============================================================
+   5. MOBILE — one column instead of two
+   ============================================================ */
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    padding: 48px 24px 80px;
+  }
+  .sidebar { position: static; }
+  .intro { font-size: 23px; }
+  .project { grid-template-columns: 1fr; }
+  .stack { padding-top: 0; }
+}
+
+/* Respect users who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <header class="sidebar">
+    <h1 class="name">Guvanch</h1>
+    <p class="role">Software developer</p>
+    <p class="location">Warsaw, Poland</p>
+
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- EDIT: put your real email and profile links here -->
+    <div class="sidebar-contact">
+      <a href="mailto:guvanch@guvanch.dev">guvanch@guvanch.dev</a>
+      <a href="https://github.com/yourusername">github.com/yourusername</a>
+      <a href="https://linkedin.com/in/yourusername">linkedin.com/in/yourusername</a>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+
+    <section id="about">
+      <p class="section-title">About</p>
+      <p class="intro">
+        I build <strong>desktop applications, database systems, and small hardware projects</strong> — and I like the ones where software has to talk to something real.
+      </p>
+      <p class="prose" style="margin-top:28px;">
+        I'm finishing a computer science master's degree in Warsaw. Most of my work so far has been C# and .NET on the desktop, Oracle PL/SQL on the database side, and Arduino when a project needs sensors.
+      </p>
+      <p class="prose">
+        I'm looking for a junior developer role or an internship in Warsaw, on site or remote.
+      </p>
+    </section>
+
+    <section id="projects">
+      <p class="section-title">Projects</p>
+
+      <!-- EDIT: copy one .project block per project you want to add -->
+      <article class="project">
+        <h3>Telegram assistant bot</h3>
+        <span class="stack">Python · Claude API</span>
+        <p>A chat bot with its own instructions, separate conversation history per user, and an allowlist so only invited people can talk to it. Runs as a small always-on service.</p>
+      </article>
+
+      <article class="project">
+        <h3>Hungry Monster — catering orders</h3>
+        <span class="stack">C# · .NET · WinForms</span>
+        <p>A desktop tool for taking catering orders: menu selection, live price calculation, and a printable order summary.</p>
+      </article>
+
+      <article class="project">
+        <h3>GSR lie detector</h3>
+        <span class="stack">Arduino · C++</span>
+        <p>Measures skin conductance through two finger electrodes and plots the signal live over serial, with a baseline calibration step before each session.</p>
+      </article>
+
+      <article class="project">
+        <h3>Object-relational database system</h3>
+        <span class="stack">Oracle · PL/SQL</span>
+        <p>A schema built on custom object types, with stored procedures, triggers, and packages handling the business rules inside the database instead of the application.</p>
+      </article>
+    </section>
+
+    <section id="skills">
+      <p class="section-title">Skills</p>
+      <div class="skills">
+        <div class="skill"><h4>Languages</h4><p>C#, Python, SQL, C++</p></div>
+        <div class="skill"><h4>Frameworks</h4><p>.NET, WinForms</p></div>
+        <div class="skill"><h4>Databases</h4><p>Oracle, PL/SQL</p></div>
+        <div class="skill"><h4>Hardware</h4><p>Arduino, sensors, serial</p></div>
+        <div class="skill"><h4>Tools</h4><p>Git, Visual Studio, Linux</p></div>
+        <div class="skill"><h4>Spoken</h4><p>Turkish, English, Polish, Russian</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="section-title">Contact</p>
+      <p class="contact-line">Available for junior developer roles and internships in Warsaw.</p>
+      <div class="contact-links">
+        <a class="button" href="mailto:guvanch@guvanch.dev">Email me</a>
+        <a class="button" href="https://github.com/guvanchesen">GitHub</a>
+        <a class="button" href="https://linkedin.com/in/guvanchesen">LinkedIn</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>
